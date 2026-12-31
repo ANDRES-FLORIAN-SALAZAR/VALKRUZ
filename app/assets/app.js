@@ -102,7 +102,7 @@ notes:function(){var h=back_()+'<h1>'+T('Mis notas')+'</h1>',k=Object.keys(S.not
 me:function(){var eps=Object.keys(S.done).length,full=[],prog=[];for(var b=0;b<66;b++){var d=doneIn(b);if(d===META[b][1].length)full.push(b);else if(d)prog.push(b)}
  var r=rank(),gosp=[39,40,41,42].every(function(b){return doneIn(b)===META[b][1].length});
  var h='<div class="me"><button class="f avatar" data-a="avatar" aria-label="Avatar"><img src="'+(S.avatar||'arte/simbolo.png')+'" alt=""></button><br><small>'+T('Toca la imagen para cambiarla')+'</small><h1>'+esc(S.name)+'</h1><small>'+r.name+' · '+S.xp+' '+T('puntos')+(r.next?' · '+T('faltan')+' '+(r.next[0]-S.xp)+' '+T('para')+' '+r.next[1][LI]:'')+'</small><br><button class="f btn" data-a="rename">'+T('Cambiar nombre')+'</button></div>'+levelBox();
- h+='<h2>'+T('Versión de la Biblia')+'</h2><button class="f btn'+(S.version!=='vbl'?' on':'')+'" data-a="version" data-v="rv">Reina-Valera 1909</button><button class="f btn'+(S.version==='vbl'?' on':'')+'" data-a="version" data-v="vbl">Biblia Libre</button><h2>'+T('Voz')+'</h2><button class="f btn'+(S.gender==='mujer'?' on':'')+'" data-a="gender" data-v="mujer">'+T('Voz de mujer')+'</button><button class="f btn'+(S.gender!=='mujer'?' on':'')+'" data-a="gender" data-v="hombre">'+T('Voz de hombre')+'</button><button class="f btn" data-a="testvoice">'+T('▶ Probar voz')+'</button><button class="f btn" data-a="rate">'+T('Velocidad')+': '+S.rate+'x</button><button class="f btn'+(S.music?' on':'')+'" data-a="music">'+T('Música')+': '+T(S.music?'sí':'no')+'</button>';
+ h+='<h2>'+T('Versión de la Biblia')+'</h2><button class="f btn'+(S.version!=='vbl'?' on':'')+'" data-a="version" data-v="rv">Reina-Valera 1909</button><button class="f btn'+(S.version==='vbl'?' on':'')+'" data-a="version" data-v="vbl">Biblia Libre</button><h2>'+T('Voz')+'</h2><button class="f btn'+(S.gender==='mujer'?' on':'')+'" data-a="gender" data-v="mujer">'+T('Voz de mujer')+'</button><button class="f btn'+(S.gender!=='mujer'?' on':'')+'" data-a="gender" data-v="hombre">'+T('Voz de hombre')+'</button><button class="f btn" data-a="testvoice">'+T('▶ Probar voz')+'</button><button class="f btn'+(S.music?' on':'')+'" data-a="music">'+T('Música')+': '+T(S.music?'sí':'no')+'</button>';
  h+='<h2>'+T('Mi biblioteca')+'</h2><div class="tiles">'+[['favs',IC.heart,'Favoritos',S.favs.length],['lists',IC.grid,'Mis listas',S.lists.length],['notes',IC.note,'Mis notas',Object.keys(S.notes).length]].map(function(t){return '<button class="f" data-a="page" data-v="'+t[0]+'">'+svg(t[1])+'<b>'+t[3]+'</b>'+T(t[2])+'</button>'}).join('')+'</div>';
  h+='<h2>'+T('Mi aprendizaje')+'</h2><button class="f row" data-a="levels"><span class="g">'+T('Modo de estudio')+': '+level().nombre[LI]+'<small>'+level().desc[LI]+' '+T('Toca para cambiar.')+'</small></span>›</button><button class="f row" data-a="style"><span class="g">'+T('Estilo')+': '+STYLES[S.style]+'<small>'+T('Toca para cambiar')+'</small></span>›</button><button class="f btn'+(S.autoQuiz?' on':'')+'" data-a="autoquiz">'+T('Reto automático')+': '+T(S.autoQuiz?'sí':'no')+'</button>';
  checkLogros();h+='<h2>'+T('Logros')+'</h2><p class="sub">'+T('Cada logro te da puntos una sola vez. Los puntos suben tu rango: Caminante, Aprendiz, Siervo, Guardián, Atalaya y Sabio.')+'</p>'+LOGROS.map(function(l){var ok=!!(S.logros&&S.logros[l[0]]);return '<div class="row logro'+(ok?' on':'')+'"><span class="g">'+(ok?'✦ ':'○ ')+T(l[0])+'<small>'+T(l[1])+'</small></span><b>+'+l[2]+'</b></div>'}).join('')+'<p class="sub">'+T('Puntos: 5 por capítulo nuevo, 10 por cada respuesta correcta en un reto y 50 al terminar un libro.')+'</p>';
@@ -110,7 +110,7 @@ me:function(){var eps=Object.keys(S.done).length,full=[],prog=[];for(var b=0;b<6
  if(full.length)h+='<h2>'+T('Series completadas')+'</h2><div class="grid">'+full.map(card).join('')+'</div>';
  if(prog.length)h+='<h2>'+T('En progreso')+'</h2><div class="grid">'+prog.map(card).join('')+'</div>';
  if(S.history.length)h+='<h2>'+T('Visto recientemente')+'</h2>'+S.history.slice(0,6).map(function(i){return row(i)}).join('')+'<button class="f btn" data-a="clearhist">'+T('Borrar historial')+'</button>';
- return h+'<p class="sub" style="margin-top:22px">Valkruz 5.5 · '+vname()+'.<br>'+(S.version==='vbl'?'Versión Biblia Libre © 2018–2020 Jonathan Gallagher y Shelly Barrios de Avila, licencia CC BY-SA 4.0 (ebible.org). Se quitaron las notas al pie.<br>':'')+T('Sin anuncios, pagos ni registro. Funciona sin Internet.')+'</p>'}
+ return h+'<p class="sub" style="margin-top:22px">Valkruz 5.6 · '+vname()+'.<br>'+(S.version==='vbl'?'Versión Biblia Libre © 2018–2020 Jonathan Gallagher y Shelly Barrios de Avila, licencia CC BY-SA 4.0 (ebible.org). Se quitaron las notas al pie.<br>':'')+T('Sin anuncios, pagos ni registro. Funciona sin Internet.')+'</p>'}
 };
 function render(keep){var y=keep?window.pageYOffset:0,fa=keep&&document.activeElement,sel=fa&&fa.getAttribute&&fa.getAttribute('data-a')?'[data-a="'+fa.getAttribute('data-a')+'"][data-v="'+fa.getAttribute('data-v')+'"]':null;
  view.innerHTML=screens[route[0]](route[1]);paint();if(route[0]==='series')fillKey(+route[1]);
@@ -196,7 +196,7 @@ function clean(t){var m={'á':'a','é':'e','í':'i','ó':'o','ú':'u','Á':'A','
  return t}
 function applyVoice(){if(native_())Android.setMaleVoice(S.gender!=='mujer')}
 function voiceSegs(segs){return JSON.stringify(segs.map(function(s){return[s[0],clean(s[1])]}))}
-function curRate(){return Math.round(S.rate*level().ritmo*100)/100}
+function curRate(){return 1}
 function speak(){if(!P||P.paused)return;var me=++uid,text=P.verses[P.v],rate=curRate(),wait=Math.max(3500,text.length*75/rate);
  if(S.style!=='leer'&&native_()){
   if(Android.say(voiceSegs(P.segs),S.lang,rate,String(me))){
@@ -247,7 +247,7 @@ function quiz(){silence();Q={list:makeQuiz(P.verses,level()),n:0,ok:0};if(!Q.lis
 function ask_(){var q=Q.list[Q.n];open('<small class="sub">'+T('Pregunta')+' '+(Q.n+1)+' '+T('de')+' '+Q.list.length+'</small><p class="q">'+esc(q.q)+'</p>'+q.opts.map(function(o,k){return '<button class="f row" data-a="answer" data-v="'+k+'"><span class="g">'+esc(o)+'</span></button>'}).join(''))}
 function result(){var n=Q.list.length,old=S.quiz[P.i]||{best:0},gain=Math.max(0,Q.ok-old.best)*10;S.xp+=gain;S.quiz[P.i]={best:Math.max(Q.ok,old.best),perfect:old.perfect||Q.ok===n};save();checkLogros();
  open('<h2 style="margin-top:0">'+(Q.ok===n?'✦ ¡Perfecto!':'Reto terminado')+'</h2><p class="q">'+Q.ok+' de '+n+' correctas'+(gain?' · +'+gain+' puntos':'')+'</p><button class="f btn gold" data-a="quiz">Intentar otra vez</button>')}
-function chooseLevel(){open('<h2 style="margin-top:0">¿Cómo quieres aprender?</h2><p class="sub">Elige el modo de estudio. Cambia la velocidad de la voz, el tamaño de la letra y cuántas preguntas tiene cada reto. Puedes cambiarlo cuando quieras.</p>'+NIVELES.map(function(l,n){return '<button class="f row'+(S.level===n?' sel':'')+'" data-a="setlevel" data-v="'+n+'"><span class="g">'+l.nombre[LI]+' · '+l.para[LI]+'<small>'+l.desc[LI]+'</small></span></button>'}).join(''))}
+function chooseLevel(){open('<h2 style="margin-top:0">¿Cómo quieres aprender?</h2><p class="sub">Elige el modo de estudio. Cambia el tamaño de la letra y cuántas preguntas tiene cada reto. Puedes cambiarlo cuando quieras.</p>'+NIVELES.map(function(l,n){return '<button class="f row'+(S.level===n?' sel':'')+'" data-a="setlevel" data-v="'+n+'"><span class="g">'+l.nombre[LI]+' · '+l.para[LI]+'<small>'+l.desc[LI]+'</small></span></button>'}).join(''))}
 function verse(d){if(!P||P.ended)return;var n=P.v+d;if(n<0)return;if(n>=P.verses.length)return finish();P.v=n;showVerse()}
 function toggle(force){if(!P||P.ended)return;P.paused=force===undefined?!P.paused:force;Cine.pause(P.paused);if(P.paused){silence();Music.stop()}else{Music.start();speak()}flags()}
 function closePlayer(){if(!P)return;silence();Cine.stop();Music.stop();P=null;player.hidden=true;player.innerHTML='';document.body.style.overflow='';if(native_())Android.keepOn(false);render(true)}
@@ -263,7 +263,7 @@ var actions={
  gender:function(v){
   S.gender=v;S.voice='natural';applyVoice();save();render(true);toast(T(v==='hombre'?'Voz de hombre':'Voz de mujer'))},
  testvoice:function(){var txt='Jehová es mi pastor; nada me faltará.';warnedVoice=false;
-  if(!native_())return;toast(T('Preparando la voz…'));if(!Android.say(JSON.stringify([[0,txt]]),S.lang,S.rate,'0'))missingVoice()},
+  if(!native_())return;toast(T('Preparando la voz…'));if(!Android.say(JSON.stringify([[0,txt]]),S.lang,1,'0'))missingVoice()},
  autoquiz:function(){S.autoQuiz=!S.autoQuiz;save();render(true)},
  quiznext:function(){modal.hidden=true;modal.innerHTML='';step(1)},
  style:function(){var k=Object.keys(STYLES);S.style=k[(k.indexOf(S.style)+1)%k.length];save();if(P){player.className='st-'+S.style;toast(STYLES[S.style]);flags();if(!P.paused&&!P.ended){silence();showVerse()}}else render(true)},

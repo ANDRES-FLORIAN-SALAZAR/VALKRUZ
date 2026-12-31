@@ -121,7 +121,7 @@ class NeuralVoice {
             tts = load(name);
             models.put(name, tts);
         }
-        g = tts.generate(text, sid, speed * 0.94f);
+        g = tts.generate(text, sid, 1.0f);
         cache.put(key, g);
         while (cache.size() > 16) cache.remove(cache.keySet().iterator().next());
         return g;
@@ -134,8 +134,7 @@ class NeuralVoice {
         OfflineTtsVitsModelConfig vits = OfflineTtsVitsModelConfig.builder()
                 .setModel(new File(dir, name + "/voz.onnx").getPath())
                 .setTokens(new File(dir, name + "/tokens.txt").getPath())
-                .setDataDir(new File(dir, "espeak-ng-data").getPath())
-                .setNoiseScale(0.72f).setNoiseScaleW(0.9f).build();
+                .setDataDir(new File(dir, "espeak-ng-data").getPath()).build();
         int threads = Math.max(1, Math.min(2, Runtime.getRuntime().availableProcessors() - 1));
         OfflineTtsModelConfig model = OfflineTtsModelConfig.builder().setVits(vits).setNumThreads(threads).build();
         return new OfflineTts(OfflineTtsConfig.builder().setModel(model).build());

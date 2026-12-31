@@ -6,6 +6,7 @@ B=https://github.com/k2-fsa/sherpa-onnx/releases/download
 T=$(mktemp -d)
 voz() { curl -sSL "$B/tts-models/$1.tar.bz2" | tar xj -C "$T"; mkdir -p app/assets/voces/$2
   cp "$T/$1"/*.onnx app/assets/voces/$2/voz.onnx; cp "$T/$1/tokens.txt" "$T/$1/MODEL_CARD" app/assets/voces/$2/; E="$T/$1/espeak-ng-data"; }
+voz vits-piper-es_MX-claude-high-int8 es-narradora
 voz vits-piper-es_MX-ald-medium-int8 es-personaje
 rm -rf app/assets/voces/espeak-ng-data; cp -r "$E" app/assets/voces/espeak-ng-data
 find app/assets/voces/espeak-ng-data -name '*_dict' ! -name es_dict -delete

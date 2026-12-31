@@ -104,7 +104,7 @@ class NeuralVoice {
     /** Las dos voces (mujer y hombre) vienen dentro de la app. */
     static boolean has(Context c, String lang) { return "es".equals(lang); }
 
-    private String modelFor() { return "es-personaje"; }
+    private String modelFor() { return male ? "es-personaje" : "es-narradora"; }
 
     private GeneratedAudio make(String text, int who, String lang, float speed) throws Exception {
         String name = modelFor();
